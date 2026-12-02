@@ -21,4 +21,12 @@
     <string name="today_entry_pending">You have not yet created an entry today. Want to share what\'s on your mind?</string>
     <string name="last_entry">Last entry</string>
     <string name="language">Language</string>
+    <string name="pin_title_enter">Enter your PIN</string>
+    <string name="pin_title_set">Set a PIN</string>
+    <string name="pin_title_confirm">Confirm your PIN</string>
+    <string name="pin_hint">PIN</string>
+    <string name="pin_continue">Continue</string>
+    <string name="pin_wrong">Wrong PIN</string>
+    <string name="pin_too_short">PIN must be at least 4 digits</string>
+    <string name="pin_mismatch">PINs did not match, please try again.</string>
 </resources>

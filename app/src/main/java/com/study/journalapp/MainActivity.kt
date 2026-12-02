@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -34,6 +35,7 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
         val builder = AppBarConfiguration.Builder(setOf(
+            R.id.lockFragment,
             R.id.homeFragment,
             R.id.listFragment,
             R.id.calendarFragment,
@@ -44,6 +46,7 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNav.setupWithNavController(navController)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.bottomNav.isVisible = destination.id != R. id.lockFragment
             when (destination.id) {
                 R.id.homeFragment -> {
                     binding.fab.show()
@@ -66,6 +69,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.settingsFragment -> binding.fab.hide()
                 R.id.createEntryFragment -> binding.fab.hide()
                 R.id.viewEntryFragment -> binding.fab.hide()
+                R.id.lockFragment -> binding.fab.hide()
             }
         }
     }
